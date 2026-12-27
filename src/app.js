@@ -13,6 +13,11 @@ function createApp({ pool,authRouter,errorHandler }) {
   // Mount the auth router
   app.use('/auth', authRouter);
 
+  // Wildcard route
+app.all('/{*splat}', (req, res) => {
+    res.status(404).send('<h1>404 - Page Not Found</h1>');
+});
+
   // Error handling middleware
 
   app.use(errorHandler);
