@@ -2,6 +2,7 @@ const config = require('./config/config'); // neeche wale console.log k liye con
 const createPool = require('./db/pool'); // to create pool instance
 const createApp = require('./app'); // to create app instance
 const errorHandler = require('./middlewares/errorhandler'); // app.js me errorHandler ki DI bind krne k liye
+const welcomeRoute = require('./modules/assignment/welcomeRoute');
 
 const CreateUserRepo = require('./modules/auth/createUserRepo'); // to bind repo DI
 const CreateUserService = require('./modules/auth/createUserService'); // to bind service DI
@@ -14,7 +15,7 @@ const userRepository = new CreateUserRepo(pool); // repo me pool pass kr rhe hai
 const userService = new CreateUserService(userRepository); // service me repo pass kr rhe hai
 const userController = new CreateUserController(userService); // controller me service pass kr rhe hai
 const authRouter = CreateAuthRouter({ createUserController : userController}); // router me controller pass kr rhe hai but func DI isliye {}
-const app = createApp({pool, authRouter, errorHandler}); // app.js me pool, router aur errorHandler ki DI bind kr rhe hai
+const app = createApp({pool, authRouter, errorHandler,welcomeRoute}); // app.js me pool, router aur errorHandler ki DI bind kr rhe hai
 
 app.listen(config.port, () => {
   console.log(`Server running on http://localhost:${config.port}`);

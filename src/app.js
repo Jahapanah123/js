@@ -1,6 +1,6 @@
 const express = require('express');
 
-function createApp({ pool,authRouter,errorHandler }) {
+function createApp({ pool,authRouter,errorHandler,welcomeRoute }) {
   const app = express();
 
   app.use(express.json());   // JSON body padhne ke liye
@@ -12,9 +12,11 @@ function createApp({ pool,authRouter,errorHandler }) {
 
   // Mount the auth router
   app.use('/auth', authRouter);
+  app.use('/assignment',welcomeRoute);
 
   // Wildcard route
 app.all('/{*splat}', (req, res) => {
+  console.log("Wildcard route hit: ", req.originalUrl);
     res.status(404).send('<h1>404 - Page Not Found</h1>');
 });
 
